@@ -29,4 +29,10 @@ public class MovieController {
     public List<MovieResponse> list(@RequestParam(required = false) String genre) {
         return movieService.list(genre);
     }
+
+    /** GET /api/movies/1/showtimes */
+    @GetMapping("/{id}/showtimes")
+    public List<MovieShowtimeResponse> listShowtimes(@PathVariable Long id) {
+        return movieService.getShowtimesByMovieId(id);
+    }
 }
